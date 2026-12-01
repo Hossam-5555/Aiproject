@@ -21,7 +21,11 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: '/onboarding',
       name: 'onboarding',
-      builder: (context, state) => const OnboardingScreen(),
+      builder: (context, state) => OnboardingScreen(
+        onComplete: (choice) => choice == 'skip'
+            ? context.goNamed('home')
+            : context.goNamed('sourceNew'),
+      ),
     ),
     GoRoute(
       path: '/home',

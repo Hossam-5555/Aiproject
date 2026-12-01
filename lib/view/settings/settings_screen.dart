@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/mock/mock_data.dart';
 import '../../core/mock/models.dart';
@@ -8,7 +9,6 @@ import '../../core/widgets/error_state.dart';
 import '../../core/widgets/section_header.dart';
 import '../../core/widgets/skeleton_box.dart';
 import '../../core/widgets/source_card.dart';
-import '../sources/source_form_screen.dart';
 
 /// Settings surface for mock sources, playback, appearance, and app details.
 class SettingsScreen extends StatefulWidget {
@@ -149,9 +149,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
-  void _openForm([PlaylistSource? source]) => Navigator.of(context).push(
-    MaterialPageRoute<void>(
-      builder: (context) => SourceFormScreen(initialSource: source),
-    ),
-  );
+  void _openForm([PlaylistSource? source]) {
+    if (source == null) {
+      context.pushNamed('sourceNew');
+    } else {
+      context.pushNamed('sourceEdit', pathParameters: {'id': source.id});
+    }
+  }
 }

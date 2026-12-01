@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
-import '../../core/widgets/empty_state.dart';
 import '../live_tv/live_tv_screen.dart';
+import '../movies/movies_screen.dart';
+import '../search/search_screen.dart';
+import '../series/series_screen.dart';
 
 /// Main navigation shell for the four primary content areas.
 class HomeShellScreen extends StatefulWidget {
@@ -41,7 +44,7 @@ class _HomeShellScreenState extends State<HomeShellScreen> {
         title: Text(title),
         actions: [
           IconButton(
-            onPressed: () {},
+            onPressed: () => context.pushNamed('settings'),
             icon: const Icon(Icons.settings_outlined),
             tooltip: 'Settings',
           ),
@@ -51,9 +54,9 @@ class _HomeShellScreenState extends State<HomeShellScreen> {
         index: _index,
         children: const [
           LiveTvScreen(),
-          _ComingSoon(title: 'Movies'),
-          _ComingSoon(title: 'Series'),
-          _ComingSoon(title: 'Search'),
+          MoviesScreen(),
+          SeriesScreen(),
+          SearchScreen(),
         ],
       ),
       bottomNavigationBar: NavigationBar(
@@ -63,16 +66,4 @@ class _HomeShellScreenState extends State<HomeShellScreen> {
       ),
     );
   }
-}
-
-class _ComingSoon extends StatelessWidget {
-  const _ComingSoon({required this.title});
-  final String title;
-
-  @override
-  Widget build(BuildContext context) => EmptyState(
-    title: '$title is ready for the next design step',
-    message: 'This area uses mock content only.',
-    icon: Icons.auto_awesome_outlined,
-  );
 }
