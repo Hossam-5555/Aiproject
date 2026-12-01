@@ -1,10 +1,10 @@
-
 import 'dart:io';
 
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:wep/core/services/ai_srvices.dart';
-
+import 'package:wep/view/screen/test.dart';
 
 class PeopleCounterController extends GetxController {
   final ImagePicker _picker = ImagePicker();
@@ -12,34 +12,32 @@ class PeopleCounterController extends GetxController {
 
   final RxBool isLoading = false.obs;
   final RxInt peopleCount = 0.obs;
-  final RxList<Map<String, dynamic>> detections =
-      <Map<String, dynamic>>[].obs;
+  final RxList<Map<String, dynamic>> detections = <Map<String, dynamic>>[].obs;
   final RxString errorMessage = ''.obs;
 
+  final Rx<File?> selectedImage = Rx<File?>(null);
 
-final Rx<File?> selectedImage = Rx<File?>(null);
+  Future<void> pickImage() async {
+    final image = await _picker.pickImage(source: ImageSource.gallery);
 
-Future<void> pickImage() async {
-  final image = await _picker.pickImage(source: ImageSource.gallery);
-
-  if (image != null) {
-    selectedImage.value = File(image.path);
-    peopleCount.value = 0;
-    detections.clear();
-    errorMessage.value = '';
+    if (image != null) {
+      selectedImage.value = File(image.path);
+      peopleCount.value = 0;
+      detections.clear();
+      errorMessage.value = '';
+    }
   }
-}
 
-Future<void> takePhoto() async {
-  final image = await _picker.pickImage(source: ImageSource.camera);
+  Future<void> takePhoto() async {
+    final image = await _picker.pickImage(source: ImageSource.camera);
 
-  if (image != null) {
-    selectedImage.value = File(image.path);
-    peopleCount.value = 0;
-    detections.clear();
-    errorMessage.value = '';
+    if (image != null) {
+      selectedImage.value = File(image.path);
+      peopleCount.value = 0;
+      detections.clear();
+      errorMessage.value = '';
+    }
   }
-}
 
   void removeImage() {
     selectedImage.value = null;
@@ -74,8 +72,7 @@ Future<void> takePhoto() async {
           .whereType<Map>()
           .map((item) => Map<String, dynamic>.from(item))
           .where((item) {
-            final className =
-                (item['class'] ?? '').toString().toLowerCase();
+            final className = (item['class'] ?? '').toString().toLowerCase();
 
             return className == 'person';
           })
@@ -88,5 +85,14 @@ Future<void> takePhoto() async {
     } finally {
       isLoading.value = false;
     }
+  }
+
+  gotopage() {
+    Get.to(
+      () => AuthPage(),
+      transition: Transition.zoom, // بيعمل تأثير التكبير (Scale)
+      curve: Curves.easeOutBack, // بيعمل تأثير الارتداد أو السوستة
+      duration: const Duration(milliseconds: 700), // مدة الحركة
+    );
   }
 }

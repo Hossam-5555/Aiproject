@@ -262,7 +262,7 @@ class PeopleCounterScreen extends StatelessWidget {
           child: _actionButton(
             icon: Icons.camera_alt_outlined,
             title: 'Camera',
-            onTap: controller.takePhoto,
+            onTap: controller.gotopage,
           ),
         ),
       ],
