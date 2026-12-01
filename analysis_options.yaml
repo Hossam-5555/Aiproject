@@ -9,17 +9,6 @@
 # packages, and plugins designed to encourage good coding practices.
 include: package:flutter_lints/flutter.yaml
 
-analyzer:
-  # Legacy SignTalk / Vision AI code kept on disk but excluded from analysis
-  # while the IPTV design shell is the active entry point.
-  exclude:
-    - lib/view/**
-    - lib/controller/**
-    - lib/core/services/**
-    - lib/core/binding/**
-    - lib/core/models/**
-    - lib/core/conistant/**
-
 linter:
   # The lint rules applied to this project can be customized in the
   # section below to disable rules from the `package:flutter_lints/flutter.yaml`

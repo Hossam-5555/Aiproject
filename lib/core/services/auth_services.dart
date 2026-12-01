@@ -23,6 +23,7 @@ class AuthServices {
       password: password,
     );
   }
+
   /// تسجيل الدخول
   Future<UserCredential> signIn({
     required String email,

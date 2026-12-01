@@ -1,8 +1,10 @@
-// Placeholder until IPTV design-layer smoke/golden tests are added.
 import 'package:flutter_test/flutter_test.dart';
+import 'package:wep/app/app.dart';
 
 void main() {
-  test('placeholder', () {
-    expect(true, isTrue);
+  testWidgets('App boots without exception', (tester) async {
+    await tester.pumpWidget(const App());
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
   });
 }

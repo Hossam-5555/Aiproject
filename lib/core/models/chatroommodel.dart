@@ -11,7 +11,7 @@ class ChatRoom {
     this.password,
   });
 
-  factory ChatRoom.fromJson(json) {
+  factory ChatRoom.fromJson(Map<String, dynamic> json) {
     return ChatRoom(
       id: json['id'],
       name: json['name'],
