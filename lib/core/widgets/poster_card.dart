@@ -41,7 +41,7 @@ class PosterCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           AspectRatio(
-            aspectRatio: .68,
+            aspectRatio: .72,
             child: DecoratedBox(
               decoration: BoxDecoration(
                 color: scheme.primaryContainer,

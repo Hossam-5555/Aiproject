@@ -18,7 +18,7 @@ class LiveBadge extends StatelessWidget {
     child: Text(
       label,
       style: Theme.of(context).textTheme.labelSmall?.copyWith(
-        color: Colors.white,
+        color: Theme.of(context).colorScheme.onPrimary,
         fontWeight: FontWeight.w700,
       ),
     ),
