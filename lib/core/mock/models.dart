@@ -1,4 +1,4 @@
-/// Immutable mock models for the IPTV design layer (no persistence).
+// Immutable mock models for the IPTV design layer (no persistence).
 
 enum SourceType { m3u, xtream }
 
