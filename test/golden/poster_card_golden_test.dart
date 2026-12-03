@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wep/core/theme/app_colors.dart';
-import 'package:wep/core/mock/mock_data.dart';
+import 'package:wep/data/models/movie.dart';
 import 'package:wep/core/widgets/poster_card.dart';
 
 void main() {
@@ -14,7 +14,7 @@ void main() {
           home: Scaffold(
             body: Padding(
               padding: const EdgeInsets.all(16),
-              child: PosterCard.fromMovie(MockData.movies.first),
+              child: PosterCard.fromMovie(const Movie(id: 'm01', title: 'The Quiet Harbor', year: 2024, durationMinutes: 112, rating: 8.1, genres: ['Drama'], synopsis: 'A small coastal town faces a season of change.', progress: .42, isFavorite: false)),
             ),
           ),
         ),

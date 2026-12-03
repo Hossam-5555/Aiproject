@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wep/core/theme/app_colors.dart';
-import 'package:wep/view/player/player_screen.dart';
+import 'package:wep/controllers/player_controller.dart';
+import 'package:wep/view/player/player_controls_overlay.dart';
 
 void main() {
   for (final brightness in Brightness.values) {
@@ -13,20 +14,13 @@ void main() {
           home: Scaffold(
             body: Align(
               alignment: Alignment.bottomCenter,
-              child: PlayerControls(
-                playing: true,
-                progress: .42,
-                onPlayPause: () {},
-                onSeek: (_) {},
-                onAudio: () {},
-                onSubtitles: () {},
-              ),
+              child: PlayerControlsOverlay(controller: PlayerController()),
             ),
           ),
         ),
       );
       await expectLater(
-        find.byType(PlayerControls),
+        find.byType(PlayerControlsOverlay),
         matchesGoldenFile('goldens/player_controls_${brightness.name}.png'),
       );
     });

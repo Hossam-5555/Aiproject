@@ -14,10 +14,16 @@ class SeriesController extends GetxController {
   ];
 
   final RxList<Series> _series = _mockSeries.toList().obs;
+  final Rx<String> _category = 'All'.obs;
   final Rx<int> _selectedSeasonIndex = 0.obs;
   List<Series> get series => List.unmodifiable(_series);
+  String get category => _category.value;
+  List<String> get categories => ['All', ..._mockSeries.expand((item) => item.genres).toSet()];
+  List<Series> get filteredSeries => _series.where((item) => _category.value == 'All' || item.genres.contains(_category.value)).toList(growable: false);
+  List<Series> get continueWatching => _series.where((item) => item.seasons.any((season) => season.episodes.any((episode) => episode.progress > 0))).toList(growable: false);
   int get selectedSeasonIndex => _selectedSeasonIndex.value;
   Series? get selectedSeries => _series.isEmpty ? null : _series.first;
+  void selectCategory(String value) => _category.value = value;
   Season? get selectedSeason {
     final item = selectedSeries;
     if (item == null || item.seasons.isEmpty) return null;

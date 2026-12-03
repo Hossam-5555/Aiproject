@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../mock/models.dart';
+import '../../data/models/source.dart';
 import '../theme/app_theme.dart';
 
 /// Displays a playlist source and its connection status.
@@ -8,10 +8,12 @@ class SourceCard extends StatelessWidget {
   const SourceCard({
     super.key,
     required this.source,
+    this.isConnected = true,
     this.onTap,
     this.onDelete,
   });
-  final PlaylistSource source;
+  final Source source;
+  final bool isConnected;
   final VoidCallback? onTap;
   final VoidCallback? onDelete;
 
@@ -32,8 +34,8 @@ class SourceCard extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(
-            source.isConnected ? Icons.check_circle : Icons.error_outline,
-            color: source.isConnected
+            isConnected ? Icons.check_circle : Icons.error_outline,
+            color: isConnected
                 ? context.tokens.live
                 : context.tokens.failed,
           ),

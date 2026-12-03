@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../mock/models.dart';
+import '../../data/models/channel.dart';
 import '../theme/app_spacing.dart';
 import 'progress_bar_chip.dart';
 
@@ -30,19 +30,17 @@ class ChannelTile extends StatelessWidget {
           ),
         ),
         title: Text(channel.name),
-        subtitle: channel.nowPlaying == null
-            ? null
-            : Row(
+        subtitle: Row(
                 children: [
                   Expanded(
                     child: Text(
-                      channel.nowPlaying!,
+                      channel.nowTitle,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
                   const SizedBox(width: AppSpacing.xs),
-                  ProgressBarChip(progress: channel.progress),
+                  ProgressBarChip(progress: channel.nowProgress),
                 ],
               ),
         trailing: IconButton(

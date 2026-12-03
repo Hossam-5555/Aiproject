@@ -15,6 +15,7 @@ class SourceFormController extends GetxController {
   final Rx<String?> _usernameError = Rx<String?>(null);
   final Rx<String?> _passwordError = Rx<String?>(null);
   final Rx<String?> _sourceId = Rx<String?>(null);
+  final Rx<bool?> _connectionSucceeded = Rx<bool?>(null);
   final nameController = TextEditingController();
   final urlController = TextEditingController();
   final serverController = TextEditingController();
@@ -31,6 +32,7 @@ class SourceFormController extends GetxController {
   String? get usernameError => _usernameError.value;
   String? get passwordError => _passwordError.value;
   String? get sourceId => _sourceId.value;
+  bool? get connectionSucceeded => _connectionSucceeded.value;
 
   // Set true to exercise the mock connection failure state.
   bool simulateConnectionError = false;
@@ -39,6 +41,12 @@ class SourceFormController extends GetxController {
   void onInit() {
     super.onInit();
     _sourceId.value = Get.parameters['id'];
+    final arguments = Get.arguments;
+    if (arguments is Map && arguments['type'] is String) {
+      _type.value = arguments['type'] == SourceType.xtream.name
+          ? SourceType.xtream
+          : SourceType.m3u;
+    }
     final id = _sourceId.value;
     if (id == null) return;
     final sources = Get.find<SettingsController>().sources;
@@ -58,8 +66,8 @@ class SourceFormController extends GetxController {
   }
 
   void toggleType() => setType(
-        _type.value == SourceType.m3u ? SourceType.xtream : SourceType.m3u,
-      );
+    _type.value == SourceType.m3u ? SourceType.xtream : SourceType.m3u,
+  );
 
   void togglePasswordVisibility() =>
       _passwordVisible.value = !_passwordVisible.value;
@@ -68,20 +76,22 @@ class SourceFormController extends GetxController {
     _nameError.value = nameController.text.trim().isEmpty
         ? 'Enter a source name.'
         : null;
-    _urlError.value = _type.value == SourceType.m3u &&
-            !_isValidUrl(urlController.text.trim())
+    _urlError.value =
+        _type.value == SourceType.m3u && !_isValidUrl(urlController.text.trim())
         ? 'Enter a valid playlist URL.'
         : null;
-    _serverError.value = _type.value == SourceType.xtream &&
+    _serverError.value =
+        _type.value == SourceType.xtream &&
             !_isValidUrl(serverController.text.trim())
         ? 'Enter a valid server URL.'
         : null;
-    _usernameError.value = _type.value == SourceType.xtream &&
+    _usernameError.value =
+        _type.value == SourceType.xtream &&
             usernameController.text.trim().isEmpty
         ? 'Enter a username.'
         : null;
-    _passwordError.value = _type.value == SourceType.xtream &&
-            passwordController.text.isEmpty
+    _passwordError.value =
+        _type.value == SourceType.xtream && passwordController.text.isEmpty
         ? 'Enter a password.'
         : null;
     return _nameError.value == null &&
@@ -93,6 +103,7 @@ class SourceFormController extends GetxController {
 
   Future<bool> testConnection() async {
     _resultMessage.value = null;
+    _connectionSucceeded.value = null;
     if (!validate()) return false;
     _isLoading.value = true;
     await Future<void>.delayed(const Duration(milliseconds: 600));
@@ -100,6 +111,7 @@ class SourceFormController extends GetxController {
     _resultMessage.value = simulateConnectionError
         ? 'Could not connect. Check your source details.'
         : 'Connection successful.';
+    _connectionSucceeded.value = !simulateConnectionError;
     return !simulateConnectionError;
   }
 

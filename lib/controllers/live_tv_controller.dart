@@ -15,7 +15,7 @@ class LiveTvController extends GetxController {
     Channel(id: 'ch09', name: 'Sport World', group: 'Sports', logoLabel: 'SW', nowTitle: 'Track Finals', nowProgress: .19, isFavorite: false),
     Channel(id: 'ch10', name: 'Family Time', group: 'Family', logoLabel: 'FT', nowTitle: 'Bright Days', nowProgress: .61, isFavorite: false),
     Channel(id: 'ch11', name: 'Kids Club', group: 'Family', logoLabel: 'KC', nowTitle: 'Little Explorers', nowProgress: .31, isFavorite: false),
-    Channel(id: 'ch12', name: 'Discovery', group: 'Documentary', logoLabel: 'D', nowTitle: 'Ocean Life', nowProgress: .48, isFavorite: true),
+    Channel(id: 'ch12', name: 'Science One', group: 'Documentary', logoLabel: 'S1', nowTitle: 'Ocean Life', nowProgress: .48, isFavorite: true),
     Channel(id: 'ch13', name: 'Nature View', group: 'Documentary', logoLabel: 'NV', nowTitle: 'Wild Places', nowProgress: .91, isFavorite: false),
     Channel(id: 'ch14', name: 'History Room', group: 'Documentary', logoLabel: 'HR', nowTitle: 'Ancient Cities', nowProgress: .27, isFavorite: false),
     Channel(id: 'ch15', name: 'Music Mix', group: 'Music', logoLabel: 'MM', nowTitle: 'Acoustic Hour', nowProgress: .57, isFavorite: false),

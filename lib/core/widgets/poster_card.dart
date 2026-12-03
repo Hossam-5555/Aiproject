@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../mock/models.dart';
+import '../../data/models/movie.dart';
+import '../../data/models/series.dart';
 import '../theme/app_radius.dart';
 import '../theme/app_spacing.dart';
 
@@ -25,9 +26,16 @@ class PosterCard extends StatelessWidget {
       PosterCard(
         key: key,
         title: movie.title,
-        subtitle: '${movie.year} • ${movie.category}',
-        seed: movie.posterSeed,
-        progress: movie.continueProgress > 0 ? movie.continueProgress : null,
+        subtitle: '${movie.year} • ${movie.genres.join(' • ')}',
+        progress: movie.progress > 0 ? movie.progress : null,
+        onTap: onTap,
+      );
+
+  factory PosterCard.fromSeries(Series series, {Key? key, VoidCallback? onTap, double? progress}) => PosterCard(
+        key: key,
+        title: series.title,
+        subtitle: '${series.year} • ${series.genres.join(' • ')}',
+        progress: progress,
         onTap: onTap,
       );
 

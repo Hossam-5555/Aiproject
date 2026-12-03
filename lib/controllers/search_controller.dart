@@ -13,6 +13,8 @@ class SearchController extends GetxController {
   Timer? _debounce;
 
   String get query => _query.value;
+  bool get isLoading => !_hasSearched.value && _query.value.trim().isNotEmpty;
+  bool get hasSearched => _hasSearched.value;
   List<String> get recentSearches => List.unmodifiable(_recentSearches);
 
   /// Search results are projected from the feature controllers' source lists.
