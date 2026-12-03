@@ -21,9 +21,10 @@ class PlayerController extends GetxController {
   Duration get duration => _duration.value;
   String get selectedAudio => _selectedAudio.value;
   String get selectedSubtitle => _selectedSubtitle.value;
-  String get currentChannel {
-    final controller = Get.find<LiveTvController>();
+  String? get currentChannel {
     final selectedId = _channelId.value;
+    if (!Get.isRegistered<LiveTvController>()) return null;
+    final controller = Get.find<LiveTvController>();
     if (selectedId != null) {
       final selected = controller.channelById(selectedId);
       if (selected != null) return selected.name;
@@ -63,6 +64,7 @@ class PlayerController extends GetxController {
   }
 
   void channelUp() {
+    if (!Get.isRegistered<LiveTvController>()) return;
     final controller = Get.find<LiveTvController>();
     final channels = controller.channels;
     final count = channels.length;
@@ -74,6 +76,7 @@ class PlayerController extends GetxController {
   }
 
   void channelDown() {
+    if (!Get.isRegistered<LiveTvController>()) return;
     final controller = Get.find<LiveTvController>();
     final channels = controller.channels;
     final count = channels.length;

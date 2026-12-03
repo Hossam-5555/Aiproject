@@ -18,7 +18,7 @@ class PlayerView extends GetView<PlayerController> {
             Center(child: Obx(() => Column(mainAxisSize: MainAxisSize.min, children: [
               Icon(Icons.live_tv_outlined, size: 72, color: Theme.of(context).colorScheme.onInverseSurface),
               const SizedBox(height: AppSpacing.sm),
-              Text(controller.currentChannel, style: Theme.of(context).textTheme.titleLarge?.copyWith(color: Theme.of(context).colorScheme.onInverseSurface)),
+              Text(controller.currentChannel ?? '', style: Theme.of(context).textTheme.titleLarge?.copyWith(color: Theme.of(context).colorScheme.onInverseSurface)),
             ]))),
             Obx(() => controller.controlsVisible ? PlayerControlsOverlay(controller: controller) : const SizedBox.shrink()),
           ]),

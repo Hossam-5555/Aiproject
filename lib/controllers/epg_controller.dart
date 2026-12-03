@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 
+import '../data/models/channel.dart';
 import '../data/models/program.dart';
 import 'live_tv_controller.dart';
 
@@ -7,6 +8,7 @@ class EpgController extends GetxController {
   final Rx<int> _selectedWindow = 0.obs;
 
   int get selectedWindow => _selectedWindow.value;
+  List<Channel> get channels => Get.find<LiveTvController>().channels;
   DateTime get windowStart => DateTime.now().add(Duration(hours: _selectedWindow.value));
   DateTime get windowEnd => windowStart.add(const Duration(hours: 2));
 

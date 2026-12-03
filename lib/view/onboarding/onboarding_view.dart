@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
 import '../../app/routes/app_routes.dart';
 import '../../controllers/onboarding_controller.dart';
+import '../../core/platform/adaptive.dart';
 import '../../core/theme/app_radius.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/primary_button.dart';
@@ -45,11 +47,15 @@ class _OnboardingBodyState extends State<_OnboardingBody> {
       return;
     }
     controller.next();
-    _pages.animateToPage(
-      controller.pageIndex,
-      duration: const Duration(milliseconds: 260),
-      curve: Curves.easeOut,
-    );
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _pages.jumpToPage(controller.pageIndex);
+    } else {
+      _pages.animateToPage(
+        controller.pageIndex,
+        duration: const Duration(milliseconds: 260),
+        curve: Curves.easeOut,
+      );
+    }
   }
 
   void _skip() {
@@ -63,63 +69,66 @@ class _OnboardingBodyState extends State<_OnboardingBody> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: SafeArea(
-      child: Padding(
-        padding: const EdgeInsetsDirectional.all(AppSpacing.lg),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: TextButton(onPressed: _skip, child: const Text('Skip')),
+  Widget build(BuildContext context) => AdaptiveScaffold(
+    body: Padding(
+      padding: const EdgeInsetsDirectional.all(AppSpacing.lg),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: TextButton(onPressed: _skip, child: const Text('Skip')),
+          ),
+          Expanded(
+            child: PageView(
+              controller: _pages,
+              onPageChanged: widget.controller.setPage,
+              children: [
+                const _IntroPage(
+                  icon: Icons.live_tv_outlined,
+                  cupertinoIcon: CupertinoIcons.tv,
+                  title: 'Your channels, your way',
+                  message:
+                      'Bring your own playlist and keep your viewing setup in one calm space.',
+                ),
+                const _IntroPage(
+                  icon: Icons.link_outlined,
+                  cupertinoIcon: CupertinoIcons.link,
+                  title: 'Connect your source',
+                  message:
+                      'Use an M3U URL or Xtream Codes login. Nothing is bundled and nothing is fetched yet.',
+                ),
+                _SourceChoicePage(
+                  controller: widget.controller,
+                  onSelected: _chooseSource,
+                ),
+              ],
             ),
-            Expanded(
-              child: PageView(
-                controller: _pages,
-                onPageChanged: widget.controller.setPage,
-                children: [
-                  const _IntroPage(
-                    icon: Icons.live_tv_outlined,
-                    title: 'Your channels, your way',
-                    message:
-                        'Bring your own playlist and keep your viewing setup in one calm space.',
+          ),
+          Obx(
+            () => Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                for (final active in widget.controller.pageDots)
+                  _Dot(
+                    active: active,
+                    disableAnimations: MediaQuery.disableAnimationsOf(context),
                   ),
-                  const _IntroPage(
-                    icon: Icons.link_outlined,
-                    title: 'Connect your source',
-                    message:
-                        'Use an M3U URL or Xtream Codes login. Nothing is bundled and nothing is fetched yet.',
-                  ),
-                  _SourceChoicePage(
-                    controller: widget.controller,
-                    onSelected: _chooseSource,
-                  ),
-                ],
-              ),
+              ],
             ),
-            Obx(
-              () => Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  for (final active in widget.controller.pageDots)
-                    _Dot(active: active),
-                ],
-              ),
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          Obx(
+            () => PrimaryButton(
+              label:
+                  widget.controller.pageIndex ==
+                      OnboardingController.pageCount - 1
+                  ? 'Continue'
+                  : 'Next',
+              onPressed: _next,
             ),
-            const SizedBox(height: AppSpacing.lg),
-            Obx(
-              () => PrimaryButton(
-                label:
-                    widget.controller.pageIndex ==
-                        OnboardingController.pageCount - 1
-                    ? 'Continue'
-                    : 'Next',
-                onPressed: _next,
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     ),
   );
@@ -128,11 +137,13 @@ class _OnboardingBodyState extends State<_OnboardingBody> {
 class _IntroPage extends StatelessWidget {
   const _IntroPage({
     required this.icon,
+    required this.cupertinoIcon,
     required this.title,
     required this.message,
   });
 
   final IconData icon;
+  final IconData cupertinoIcon;
   final String title;
   final String message;
 
@@ -141,8 +152,9 @@ class _IntroPage extends StatelessWidget {
     child: Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(
-          icon,
+        AdaptiveIcon(
+          materialIcon: icon,
+          cupertinoIcon: cupertinoIcon,
           size: AppSpacing.xxxl + AppSpacing.lg,
           color: ColorScheme.of(context).primary,
         ),
@@ -176,6 +188,7 @@ class _SourceChoicePage extends StatelessWidget {
         () => _ChoiceCard(
           title: 'Enter M3U URL',
           icon: Icons.link,
+          cupertinoIcon: CupertinoIcons.link,
           selected: controller.selectedSource == 'm3u',
           onTap: () => onSelected('m3u'),
         ),
@@ -185,6 +198,7 @@ class _SourceChoicePage extends StatelessWidget {
         () => _ChoiceCard(
           title: 'Xtream Codes login',
           icon: Icons.account_tree_outlined,
+          cupertinoIcon: CupertinoIcons.person_2,
           selected: controller.selectedSource == 'xtream',
           onTap: () => onSelected('xtream'),
         ),
@@ -197,12 +211,14 @@ class _ChoiceCard extends StatelessWidget {
   const _ChoiceCard({
     required this.title,
     required this.icon,
+    required this.cupertinoIcon,
     required this.selected,
     required this.onTap,
   });
 
   final String title;
   final IconData icon;
+  final IconData cupertinoIcon;
   final bool selected;
   final VoidCallback onTap;
 
@@ -218,8 +234,9 @@ class _ChoiceCard extends StatelessWidget {
           padding: const EdgeInsetsDirectional.all(AppSpacing.md),
           child: Row(
             children: [
-              Icon(
-                icon,
+              AdaptiveIcon(
+                materialIcon: icon,
+                cupertinoIcon: cupertinoIcon,
                 color: selected
                     ? scheme.onSecondaryContainer
                     : scheme.onSurfaceVariant,
@@ -231,10 +248,13 @@ class _ChoiceCard extends StatelessWidget {
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
               ),
-              Icon(
-                selected
+              AdaptiveIcon(
+                materialIcon: selected
                     ? Icons.radio_button_checked
                     : Icons.radio_button_unchecked,
+                cupertinoIcon: selected
+                    ? CupertinoIcons.largecircle_fill_circle
+                    : CupertinoIcons.circle,
                 color: selected ? scheme.primary : scheme.onSurfaceVariant,
               ),
             ],
@@ -246,12 +266,15 @@ class _ChoiceCard extends StatelessWidget {
 }
 
 class _Dot extends StatelessWidget {
-  const _Dot({required this.active});
+  const _Dot({required this.active, required this.disableAnimations});
   final bool active;
+  final bool disableAnimations;
 
   @override
   Widget build(BuildContext context) => AnimatedContainer(
-    duration: const Duration(milliseconds: 180),
+    duration: disableAnimations
+        ? Duration.zero
+        : const Duration(milliseconds: 180),
     margin: const EdgeInsetsDirectional.symmetric(horizontal: AppSpacing.xxs),
     width: active ? AppSpacing.lg : AppSpacing.xs,
     height: AppSpacing.xs,

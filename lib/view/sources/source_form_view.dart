@@ -1,7 +1,9 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../controllers/source_form_controller.dart';
+import '../../core/platform/adaptive.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/empty_state.dart';
 import '../../core/widgets/error_state.dart';
@@ -15,8 +17,8 @@ class SourceFormView extends GetView<SourceFormController> {
   @override
   Widget build(BuildContext context) {
     final editing = controller.sourceId != null;
-    return Scaffold(
-      appBar: AppBar(title: Text(editing ? 'Edit source' : 'Add source')),
+    return AdaptiveScaffold(
+      title: editing ? 'Edit source' : 'Add source',
       body: ListView(
         padding: const EdgeInsetsDirectional.all(AppSpacing.lg),
         children: [
@@ -36,13 +38,13 @@ class SourceFormView extends GetView<SourceFormController> {
           ),
           const SizedBox(height: AppSpacing.md),
           Obx(
-            () => SegmentedButton<SourceType>(
+            () => AdaptiveSegmentedControl<SourceType>(
               segments: const [
-                ButtonSegment(value: SourceType.m3u, label: Text('M3U')),
-                ButtonSegment(value: SourceType.xtream, label: Text('Xtream')),
+                AdaptiveSegment(value: SourceType.m3u, label: 'M3U'),
+                AdaptiveSegment(value: SourceType.xtream, label: 'Xtream'),
               ],
-              selected: {controller.type},
-              onSelectionChanged: (value) => controller.setType(value.first),
+              value: controller.type,
+              onChanged: controller.setType,
             ),
           ),
           const SizedBox(height: AppSpacing.md),
@@ -76,16 +78,17 @@ class SourceFormView extends GetView<SourceFormController> {
                         decoration: InputDecoration(
                           labelText: 'Password',
                           errorText: controller.passwordError,
-                          suffixIcon: IconButton(
+                          suffixIcon: AdaptiveIconButton(
                             tooltip: controller.passwordVisible
                                 ? 'Hide password'
                                 : 'Show password',
                             onPressed: controller.togglePasswordVisibility,
-                            icon: Icon(
-                              controller.passwordVisible
-                                  ? Icons.visibility_off_outlined
-                                  : Icons.visibility_outlined,
-                            ),
+                            materialIcon: controller.passwordVisible
+                                ? Icons.visibility_off_outlined
+                                : Icons.visibility_outlined,
+                            cupertinoIcon: controller.passwordVisible
+                                ? CupertinoIcons.eye_slash
+                                : CupertinoIcons.eye,
                           ),
                         ),
                       ),

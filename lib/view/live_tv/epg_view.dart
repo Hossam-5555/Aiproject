@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../controllers/epg_controller.dart';
-import '../../controllers/live_tv_controller.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/empty_state.dart';
 import '../../core/widgets/live_badge.dart';
@@ -15,15 +14,15 @@ class EpgView extends GetView<EpgController> {
   @override
   Widget build(BuildContext context) => Scaffold(
         appBar: AppBar(title: const Text('Program guide')),
-        body: GetX<LiveTvController>(builder: (live) => Obx(() {
-          final channels = live.channels;
+        body: Obx(() {
+          final channels = controller.channels;
           if (channels.isEmpty) return const EmptyState(title: 'No guide data', message: 'Program information will appear when a source is available.');
           return ListView.builder(
             padding: const EdgeInsetsDirectional.only(bottom: AppSpacing.lg),
             itemCount: channels.length,
             itemBuilder: (_, index) => _GuideRow(channel: channels[index], programs: controller.programs.where((p) => p.channelId == channels[index].id).toList(), isCurrent: controller.isCurrentProgram),
           );
-        })),
+        }),
       );
 }
 
