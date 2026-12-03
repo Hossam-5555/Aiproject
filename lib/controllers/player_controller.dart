@@ -12,6 +12,7 @@ class PlayerController extends GetxController {
   final Rx<String> _selectedAudio = 'English'.obs;
   final Rx<String> _selectedSubtitle = 'Off'.obs;
   final Rx<int> _channelIndex = 0.obs;
+  final Rx<String?> _channelId = Rx<String?>(null);
   Timer? _hideTimer;
 
   bool get isPlaying => _isPlaying.value;
@@ -21,7 +22,13 @@ class PlayerController extends GetxController {
   String get selectedAudio => _selectedAudio.value;
   String get selectedSubtitle => _selectedSubtitle.value;
   String get currentChannel {
-    final channels = Get.find<LiveTvController>().channels;
+    final controller = Get.find<LiveTvController>();
+    final selectedId = _channelId.value;
+    if (selectedId != null) {
+      final selected = controller.channelById(selectedId);
+      if (selected != null) return selected.name;
+    }
+    final channels = controller.channels;
     if (channels.isEmpty) return '';
     return channels[_channelIndex.value % channels.length].name;
   }
@@ -31,6 +38,7 @@ class PlayerController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    _channelId.value = Get.parameters['id'];
     _scheduleHide();
   }
 
@@ -55,16 +63,25 @@ class PlayerController extends GetxController {
   }
 
   void channelUp() {
-    final count = Get.find<LiveTvController>().channels.length;
+    final controller = Get.find<LiveTvController>();
+    final channels = controller.channels;
+    final count = channels.length;
     if (count == 0) return;
-    _channelIndex.value = (_channelIndex.value + 1) % count;
+    final currentIndex = channels.indexWhere((channel) => channel.id == _channelId.value);
+    _channelIndex.value = (currentIndex < 0 ? _channelIndex.value : currentIndex + 1) % count;
+    _channelId.value = channels[_channelIndex.value].id;
     showControls();
   }
 
   void channelDown() {
-    final count = Get.find<LiveTvController>().channels.length;
+    final controller = Get.find<LiveTvController>();
+    final channels = controller.channels;
+    final count = channels.length;
     if (count == 0) return;
-    _channelIndex.value = (_channelIndex.value - 1 + count) % count;
+    final currentIndex = channels.indexWhere((channel) => channel.id == _channelId.value);
+    final baseIndex = currentIndex < 0 ? _channelIndex.value : currentIndex;
+    _channelIndex.value = (baseIndex - 1 + count) % count;
+    _channelId.value = channels[_channelIndex.value].id;
     showControls();
   }
 

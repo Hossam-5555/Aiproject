@@ -1,19 +1,39 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 import '../core/theme/app_theme.dart';
-import 'router.dart';
+import '../controllers/settings_controller.dart';
+import 'bindings/initial_binding.dart';
+import 'routes/app_pages.dart';
+import 'routes/app_routes.dart';
 
-/// Root Material 3 application for the IPTV design layer.
-class App extends StatelessWidget {
+class App extends StatefulWidget {
   const App({super.key});
 
   @override
-  Widget build(BuildContext context) => MaterialApp.router(
-    title: 'IPTV Player',
-    debugShowCheckedModeBanner: false,
-    theme: AppTheme.light(),
-    darkTheme: AppTheme.dark(),
-    themeMode: ThemeMode.system,
-    routerConfig: appRouter,
-  );
+  State<App> createState() => _AppState();
+}
+
+class _AppState extends State<App> {
+  @override
+  void initState() {
+    super.initState();
+    Get.put<SettingsController>(SettingsController(), permanent: true);
+  }
+
+  @override
+  Widget build(BuildContext context) => Obx(() {
+        final settings = Get.find<SettingsController>();
+        return GetMaterialApp(
+          title: 'IPTV Player',
+          debugShowCheckedModeBanner: false,
+          initialBinding: InitialBinding(),
+          initialRoute: AppRoutes.onboarding,
+          getPages: AppPages.pages,
+          theme: AppTheme.light(),
+          darkTheme: AppTheme.dark(),
+          themeMode: settings.themeMode,
+          defaultTransition: GetPlatform.isIOS ? Transition.cupertino : Transition.native,
+        );
+      });
 }

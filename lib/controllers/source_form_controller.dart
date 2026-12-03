@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 
 import '../data/models/source.dart';
+import 'settings_controller.dart';
 
 class SourceFormController extends GetxController {
   final Rx<SourceType> _type = SourceType.m3u.obs;
@@ -13,6 +14,7 @@ class SourceFormController extends GetxController {
   final Rx<String?> _serverError = Rx<String?>(null);
   final Rx<String?> _usernameError = Rx<String?>(null);
   final Rx<String?> _passwordError = Rx<String?>(null);
+  final Rx<String?> _sourceId = Rx<String?>(null);
   final nameController = TextEditingController();
   final urlController = TextEditingController();
   final serverController = TextEditingController();
@@ -28,9 +30,27 @@ class SourceFormController extends GetxController {
   String? get serverError => _serverError.value;
   String? get usernameError => _usernameError.value;
   String? get passwordError => _passwordError.value;
+  String? get sourceId => _sourceId.value;
 
   // Set true to exercise the mock connection failure state.
   bool simulateConnectionError = false;
+
+  @override
+  void onInit() {
+    super.onInit();
+    _sourceId.value = Get.parameters['id'];
+    final id = _sourceId.value;
+    if (id == null) return;
+    final sources = Get.find<SettingsController>().sources;
+    final source = sources.firstWhereOrNull((item) => item.id == id);
+    if (source == null) return;
+    _type.value = source.type;
+    nameController.text = source.name;
+    urlController.text = source.url;
+    serverController.text = source.server;
+    usernameController.text = source.username;
+    passwordController.text = source.password;
+  }
 
   void setType(SourceType value) {
     _type.value = value;

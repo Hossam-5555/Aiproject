@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+import 'package:get/get.dart';
 
+import '../../app/routes/app_routes.dart';
 import '../live_tv/live_tv_screen.dart';
 import '../movies/movies_screen.dart';
 import '../search/search_screen.dart';
@@ -44,7 +45,7 @@ class _HomeShellScreenState extends State<HomeShellScreen> {
         title: Text(title),
         actions: [
           IconButton(
-            onPressed: () => context.pushNamed('settings'),
+            onPressed: () => Get.toNamed(AppRoutes.settings),
             icon: const Icon(Icons.settings_outlined),
             tooltip: 'Settings',
           ),

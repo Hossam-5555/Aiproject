@@ -39,11 +39,13 @@ class DetailController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    final arguments = Get.arguments;
-    if (arguments is Map) {
-      _itemId.value = arguments['id']?.toString();
-      _itemType.value = arguments['type']?.toString();
-    }
+    _itemId.value = Get.parameters['id'];
+    final route = Get.currentRoute;
+    _itemType.value = route.startsWith('/movie/')
+        ? 'movie'
+        : route.startsWith('/series/')
+            ? 'series'
+            : null;
     _isFavorite.value = movie?.isFavorite ?? false;
   }
 

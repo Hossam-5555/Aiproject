@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+import 'package:get/get.dart';
 
+import '../../app/routes/app_routes.dart';
 import '../../core/mock/mock_data.dart';
 import '../../core/mock/models.dart';
 import '../../core/theme/app_spacing.dart';
@@ -151,9 +152,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   void _openForm([PlaylistSource? source]) {
     if (source == null) {
-      context.pushNamed('sourceNew');
+      Get.toNamed(AppRoutes.sourceAdd);
     } else {
-      context.pushNamed('sourceEdit', pathParameters: {'id': source.id});
+      Get.toNamed(AppRoutes.sourceEdit.replaceFirst(':id', source.id));
     }
   }
 }
